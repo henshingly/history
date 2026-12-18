@@ -9,9 +9,9 @@
 Addon für den LMO.
 
 > [!NOTE]
-> __Systemvorraussetzung:__  
-> Lauffähiger (Liga Manager Online [(LMO-klassisch)](https://github.com/henshingly/lmo_php8)  
-> PHP: >7.4
+> __Systemvoraussetzung:__  
+> Lauffähiger Liga Manager Online [(LMO-klassisch)](https://github.com/henshingly/lmo_php8)  
+> PHP: 8.2 bis 8.4 (wie der LMO)
 
 Mit diesem Addon erstellst Du aus Ligadateien des LMO, aus mehreren Spielzeiten, eine History Tabelle.
 
@@ -156,8 +156,8 @@ With this addon you can create a history table from LMO league files from severa
 
 > [!NOTE]
 > **System requirements:**  
-> Running (Liga Manager Online [(LMO-classic)](https://github.com/henshingly/lmo_php8)  
-> PHP: >7.4
+> A working Liga Manager Online [(LMO-classic)](https://github.com/henshingly/lmo_php8)  
+> PHP: 8.2 to 8.4 (as for the LMO)
 
 ## Installation
 
