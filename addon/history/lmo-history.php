@@ -32,6 +32,7 @@
   * 1.6.0: Runs with current LMO/PHP 8 (syntax, fgetcsv, mkdir with FTP as fallback), checked parameters,
   * tie-break for all sort orders, CSV only recalculated when the league file is newer, HTML5/UTF-8,
   * clear messages for missing league/archive folder, responsive templates.
+  * 1.7.0: New template history_modern; column header "Team" uses the correct language text.
   *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
@@ -145,6 +146,27 @@ include(PATH_TO_ADDONDIR . "/history/lmo-history_func.php");
 
 // Validate all parameters (they come from the URL)
 $archivFolder = history_safe_folder($archivFolder, basename($ArchivDir));
+
+// League logo: searched by name in img/liga/big and img/liga/small (like the team logos).
+// Names tried in this order: his_logo, name of the archive folder, name of the league file
+$m_logoname = isset($his_logo) ? $his_logo : (isset($_GET['his_logo']) ? urldecode($_GET['his_logo']) : '');
+$m_logonames = array();
+if (preg_match('/^[\p{L}\p{N} _.\-]+$/u', (string)$m_logoname) && strpos($m_logoname, '..') === false) $m_logonames[] = $m_logoname;
+$m_logonames[] = basename($archivFolder);
+$m_logonames[] = basename($m_liga, '.l98');
+$m_logoBig = '';
+$m_logoSmall = '';
+if (function_exists('HTML_icon')) {
+    foreach (array_unique($m_logonames) as $m_name) {
+        if ($m_name === '') continue;
+        if ($m_logoBig === '') $m_logoBig = HTML_icon($m_name, 'liga', 'big', "alt=''") ;
+        if ($m_logoSmall === '') $m_logoSmall = HTML_icon($m_name, 'liga', 'small', "alt=''");
+    }
+    // HTML_icon() returns the alternative text if no image exists: keep only real images
+    if (strpos($m_logoBig, '<img') === false) $m_logoBig = '';
+    if (strpos($m_logoSmall, '<img') === false) $m_logoSmall = '';
+    if ($m_logoBig !== '') $m_logoBig .= '<br>';
+}
 $m_liga       = history_safe_file($m_liga);
 $m_template   = history_safe_template($m_template);
 $m_sort       = (int)$m_sort;
@@ -248,8 +270,10 @@ if (file_exists(PATH_TO_LMO . '/' . $diroutput . $m_liga . '-tab.csv')) {
             $sort_link = $_SERVER['SCRIPT_NAME']."?";
         }
         $template -> setVariable("LINK", $sort_link);
+        $template -> setVariable("Logo", $m_logoBig);
+        $template -> setVariable("LogoSmall", $m_logoSmall);
         $template -> setVariable("Headline", $m_headline);
-        $template -> setVariable("Head_Teamname", $text[124]);
+        $template -> setVariable("Head_Teamname", $text[281]);
         $template -> setVariable("copy", $text['history'][0]);
         $template -> setVariable("Head_Championships", $text['history'][7]);
         $template -> setVariable("Head_Descents", $text['history'][8]);

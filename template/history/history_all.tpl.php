@@ -3,7 +3,7 @@ a:link {color: #FFFFFF; text-decoration: none;} a:visited {color: #FFFFFF; text-
 .his_wrap {max-width: 100%; overflow-x: auto;} @media (max-width: 600px) {.his_round td, .his_round th {padding: 4px 6px; font-size: 0.85em;}}
 </style>
 <div class="his_wrap">
-<embed src="./history/img/liga/big/Bundesliga.svg" height="100" width="100"><br>
+<!--Logo-->
 <table class="his_round">
   <tr>
     <th colspan="15"><p id="eins"><!--Headline--></p></th>

@@ -56,7 +56,12 @@ URL-Parameter:
   * 11  //Sortierung nach Abstiegen
   * 12  //Sortierung nach Spielzeiten
 
-* `his_template` - Template, dass benutzt werden soll
+* `his_template` - Template, das benutzt werden soll
+  * `history` //Standard, kompakte Tabelle
+  * `history_mid` //mittlere Ansicht
+  * `history_all` //alle Spalten
+  * `history_modern` //modernes, responsives Layout (Dunkelmodus, Top 3 farbig markiert, weniger wichtige Spalten werden auf kleinen Bildschirmen ausgeblendet)
+* `his_logo` - Name des Ligalogos in `img/liga/big` und `img/liga/small` (ohne Dateiendung), optional
 * `his_headline` - Überschrift die in der Tabelle erscheinen soll
 
 #### HTML
@@ -106,10 +111,12 @@ ___
 * Die CSV-Dateien werden nur neu berechnet, wenn die Ligadatei neuer ist als die vorhandene CSV.
 * Bei Gleichstand gilt für jede Sortierung: Punkte, Tordifferenz, erzielte Tore, dann Teamname (A–Z).
 * Unterordner des Archivordners werden mit ausgewertet.
+* Ligalogo: Die Templates `history_all` (groß) und `history_modern` (klein, im Titel) zeigen ein Logo nur an, wenn es gefunden wird. Gesucht wird wie bei den Teamlogos nach Namen in `img/liga/big` und `img/liga/small` (SVG, PNG, …), nacheinander mit `his_logo`, dem Namen des Archivordners (letzter Teil von `his_folder`) und dem Namen der Ligadatei (ohne `.l98`).
 * `his_folder`, `his_liga`, `his_ligen` und `his_template` werden geprüft (keine `..`, nur vorhandene Templates).
 
 ### Änderungen
 
+* __1.7.0__ – Neues Template `history_modern`; Ligalogo wird nach Namen in `img/liga/big|small` gesucht (Parameter `his_logo`) und nur angezeigt, wenn vorhanden; Spaltenüberschrift „Mannschaft“ nutzt den richtigen Sprachtext (vorher stand dort „Wechsel in den Adminbereich“).
 * __1.6.0__ – Läuft mit aktuellem LMO/PHP 8 (Syntaxfehler, `fgetcsv`, Ordner per `mkdir`, FTP nur noch als Rückfall), Parameterprüfung, einheitliche Gleichstandsregel, CSV-Cache, HTML5/UTF-8, Meldungen bei fehlender Liga bzw. fehlendem Archiv, responsive Templates, korrigierte Sortiernummern in der README.
 
 ## Beispiele
@@ -194,6 +201,11 @@ URL parameter:
   * 12 //Sorting by seasons
 
 * `his_template` - Template that should be used
+  * `history` //default, compact table
+  * `history_mid` //medium view
+  * `history_all` //all columns
+  * `history_modern` //modern, responsive layout (dark mode, top 3 highlighted, less important columns are hidden on small screens)
+* `his_logo` - Name of the league logo in `img/liga/big` and `img/liga/small` (without file extension), optional
 * `his_headline` - Headline that should appear in the table
 
 #### HTML
@@ -244,10 +256,12 @@ ___
 * The CSV files are only recalculated if the league file is newer than the existing CSV.
 * For ties every sort order uses: points, goal difference, goals scored, then team name (A–Z).
 * Subfolders of the archive folder are included.
+* League logo: the templates `history_all` (big) and `history_modern` (small, in the title) only show a logo if one is found. As with the team logos it is searched by name in `img/liga/big` and `img/liga/small` (SVG, PNG, …), one after the other with `his_logo`, the name of the archive folder (last part of `his_folder`) and the name of the league file (without `.l98`).
 * `his_folder`, `his_liga`, `his_ligen` and `his_template` are validated (no `..`, existing templates only).
 
 ### Changes
 
+* __1.7.0__ – New template `history_modern`; league logo is searched by name in `img/liga/big|small` (parameter `his_logo`) and only shown if it exists; the team column header uses the correct language text (it showed "Change to the admin area" before).
 * __1.6.0__ – Runs with current LMO/PHP 8 (syntax error, `fgetcsv`, folders via `mkdir`, FTP only as fallback), parameter validation, uniform tie-break, CSV cache, HTML5/UTF-8, messages for missing league or archive, responsive templates.
 
 ## Examples
