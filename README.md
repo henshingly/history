@@ -1,4 +1,4 @@
-[<img src="https://www.liga-manager-online.org/forum_files/addon_history.svg">](https://www.liga-manager-online.org/forum/)
+[<img src="https://www.liga-manager-online.org/forum_files/addon_history.svg">](https://www.liga-manager-online.org/forum/viewforum.php?f=1)
 
 [![GitHub release](https://img.shields.io/github/release/henshingly/history?include_prereleases=&sort=semver&color=blue)](https://github.com/henshingly/history/releases/)
 [![download-badge](https://img.shields.io/github/downloads/henshingly/history/total.svg?style=flat-square "Download status")](https://github.com/henshingly/history/releases/latest "Download status")
