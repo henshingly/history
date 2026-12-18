@@ -32,7 +32,11 @@
   *
   */
 
-$liga = basename($his_liga, '.l98');
+// Without an existing league file nothing can be calculated; lmo-history.php then shows the message "league not found"
+$liga = basename((string)$m_liga, '.l98');
+if ($liga === '' || !is_file(PATH_TO_LMO . '/' . $dirliga . $liga . '.l98')) {
+    return;
+}
 $file = $liga . '.l98';
 $action = "admin";
 $array = array();

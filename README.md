@@ -46,10 +46,10 @@ URL-Parameter:
 * `his_folder`  //Ordner mit dem Ligenarchiv
 * `his_sort`  //Sortiervorgabe der ewigen Tabelle
   * 0   //Standartsortierung nach Punkten
-  * 1   //Sortierung nach Spielen
-  * 2   //Sortierung nach Siegen
-  * 3   //Sortierung nach Unentschieden
-  * 4   //Sortierung nach Niederlagen
+  * 1   //Sortierung nach Siegen
+  * 2   //Sortierung nach Unentschieden
+  * 3   //Sortierung nach Niederlagen
+  * 4   //Sortierung nach Spielen
   * 5   //Sortierung nach +Toren
   * 6   //Sortierung nach Diff. +Tore/-Tore
   * 7   //Sortierung nach Ø Punkte pro Spiel

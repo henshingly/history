@@ -146,12 +146,11 @@ if ($einsprachwahl==1) {
 
 // If IFRAME - complete HTML document
 if (basename($_SERVER['PHP_SELF']) == "lmo-history.php") {?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-          "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
     <title>History</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" >
         <style type="text/css">
             html,body {margin:0;padding:0;background:transparent;}
         </style>
@@ -188,7 +187,7 @@ if (file_exists(PATH_TO_LMO . '/' . $diroutput . $m_liga . '-tab.csv')) {
     fclose($handle);
     // Converting the passed leagues into an array
     if ($m_ligen != '') {
-        $m_ligen = explode(', ', $m_ligen);
+        $m_ligen = preg_split('/\s*,\s*/', trim($m_ligen), -1, PREG_SPLIT_NO_EMPTY);
         for ($i = 0; $i < count($m_ligen); $i ++) {
             add_saison($m_tabelle,PATH_TO_LMO . '/' . $diroutput, $m_ligen[$i]);
         }
@@ -276,7 +275,7 @@ if (file_exists(PATH_TO_LMO . '/' . $diroutput . $m_liga . '-tab.csv')) {
         $template -> setVariable(array("Content_Descents"       => $m_tabelle[$j][13]));
         $template -> setVariable(array("Content_Playtimes"      => $m_tabelle[$j][14]));
         $style = '';
-        if (strpos($m_tabelle[$j][10], 'F') !== FALSE)    //FavTeam {
+        if (strpos($m_tabelle[$j][10], 'F') !== FALSE) {    //FavTeam
             $style .= "font-weight:bolder;";
             $template -> setVariable(array("Style" => $style));
         }
@@ -290,7 +289,7 @@ if (file_exists(PATH_TO_LMO . '/' . $diroutput . $m_liga . '-tab.csv')) {
     $template -> show();
 }
 else {
-    echo getMessage($text['history'][5] . " " . $his_liga, TRUE);
+    echo getMessage($text['history'][5] . " " . htmlspecialchars($m_liga, ENT_QUOTES, 'UTF-8'), TRUE);
 }
 
 // If IFRAME - complete HTML document

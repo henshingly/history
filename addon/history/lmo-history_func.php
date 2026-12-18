@@ -36,7 +36,7 @@
 function add_saison(&$m_tabelle, $path, $l_file) {
     $l_tabelle = array();
     $handle = fopen ($path . $l_file . '-tab.csv', "rb");
-    while (($data = fgetcsv($handle, 1000, '|', '\"', '\\')) !== FALSE) {
+    while (($data = fgetcsv($handle, 1000, '|', '"', '\\')) !== FALSE) {
         $l_tabelle[] = $data;
     }
     fclose ($handle);
@@ -85,27 +85,27 @@ function add_saison(&$m_tabelle, $path, $l_file) {
 // Comparison functions
 
 /*
- * Compares column i of rows a and b.
- * The comparison then goes over all columns
- * until a different value is found.
+ * Tie-break for all sort orders: points+, goal difference, goals+, then team name (A-Z)
+ * @param a, b, lines to be compared
+ */
+function cmp_tiebreak($a, $b) {
+    $r = (float)$b[2] <=> (float)$a[2];
+    if ($r !== 0) return $r;
+    $r = ((float)$b[4] - (float)$b[5]) <=> ((float)$a[4] - (float)$a[5]);
+    if ($r !== 0) return $r;
+    $r = (float)$b[4] <=> (float)$a[4];
+    if ($r !== 0) return $r;
+    return strcasecmp((string)$a[0], (string)$b[0]);
+}
+
+/*
+ * Compares two lines by column $i (higher value first), on a tie the tie-break applies
  * @param i Column in which the comparison is made.
  * @param a, b, lines to be compared
  */
 function getcmp($a, $b, $i) {
-    if ($a[$i] < $b[$i]) {
-        return (int)'1';
-    }
-    elseif ($a[$i] > $b[$i]) {
-        return (int)'-1';
-    }
-    else {
-        if ($i = 15) {
-            return 0;
-        }
-        else {
-            return getcmp((int)$a, (int)$b, (int)$i + 1);
-        }
-    }
+    $r = (float)$b[$i] <=> (float)$a[$i];
+    return $r !== 0 ? $r : cmp_tiebreak($a, $b);
 }
 
 /*
@@ -158,80 +158,36 @@ function cmp5($row1, $row2) {
 
 /*
  * Compares row1 and row2 for the difference goals
- * @param row1, row2, rows to be compared
  */
 function cmp6($row1, $row2) {
-    $diff1 = $row1[4] - $row1[5];
-    $diff2 = $row2[4] - $row2[5];
-    if ($diff1 < $diff2) {
-        return '1';
-    }
-    elseif ($diff1 > $diff2) {
-        return '-1';
-    }
-    else {
-        return '0';
-    }
+    $r = ((float)$row2[4] - (float)$row2[5]) <=> ((float)$row1[4] - (float)$row1[5]);
+    return $r !== 0 ? $r : cmp_tiebreak($row1, $row2);
 }
 
 /*
  * Compares row1 and row2 in the Points/Game column
- * @param row1, row2, rows to be compared
  */
 function cmp7($row1, $row2) {
-    if ($row1[2] > 0)
-        $durch_a = $row1[2] / $row1[6];
-    else
-        $durch_a = 0;
-    if ($row2[2] > 0)
-        $durch_b = $row2[2] / $row2[6];
-    else
-        $durch_b = 0;
-    if ($durch_a < $durch_b) {
-        return '1';
-    }
-    elseif ($durch_a > $durch_b) {
-        return '-1';
-    }
-    else {
-        return 0;
-    }
+    $durch_a = ((float)$row1[6] > 0) ? (float)$row1[2] / (float)$row1[6] : 0;
+    $durch_b = ((float)$row2[6] > 0) ? (float)$row2[2] / (float)$row2[6] : 0;
+    $r = $durch_b <=> $durch_a;
+    return $r !== 0 ? $r : cmp_tiebreak($row1, $row2);
 }
 
 /*
  * Compares row1 and row2 for the difference points
- * @param row1, row2, rows to be compared
  */
 function cmp8($row1, $row2) {
-    $diff1 = $row1[2] - $row1[3];
-    $diff2 = $row2[2] - $row2[3];
-    if ($diff1 < $diff2) {
-        return '1';
-    }
-    elseif ($diff1 > $diff2) {
-        return '-1';
-    }
-    else {
-        return '0';
-    }
+    $r = ((float)$row2[2] - (float)$row2[3]) <=> ((float)$row1[2] - (float)$row1[3]);
+    return $r !== 0 ? $r : cmp_tiebreak($row1, $row2);
 }
 
 /*
- * Compares row1 and row2 starting from column 2 (Points+)
- * @param row1, row2, rows to be compared
+ * Compares row1 and row2 for the points under the 3-point rule (wins * 3 + draws)
  */
 function cmp9($row1, $row2) {
-    $summe1 = $row1[7] * 3 + $row1[8];
-    $summe2 = $row2[7] * 3 + $row2[8];
-    if ($summe1 < $summe2) {
-        return '1';
-    }
-    elseif ($summe1 > $summe2) {
-        return '-1';
-    }
-    else {
-        return '0';
-    }
+    $r = ((float)$row2[7] * 3 + (float)$row2[8]) <=> ((float)$row1[7] * 3 + (float)$row1[8]);
+    return $r !== 0 ? $r : cmp_tiebreak($row1, $row2);
 }
 
 /*
@@ -318,6 +274,11 @@ function scan_folder($folder) {
     global $diroutput;
     $dirlist = scandir(PATH_TO_LMO . '/' . $dirliga . $folder);
 
+    // create the output directory once, so that the first file of a folder is handled in this run too
+    if (!is_dir(PATH_TO_LMO . '/' . $diroutput . $folder)) {
+        FtpMkdir($folder);
+    }
+
     for ($iscan = 0; $iscan < count($dirlist); $iscan ++) {
         /*
          * check whether it is a directory,
@@ -335,7 +296,7 @@ function scan_folder($folder) {
              * if not, then create it,
              * if yes, create file
              */
-            if (dir_exists($folder,PATH_TO_LMO . '/' . $diroutput)) {
+            if (is_dir(PATH_TO_LMO . '/' . $diroutput . $folder)) {
                 //echo PATH_TO_LMO . '/' . $diroutput . $folder . " exists<br>";
                 if (strpos($dirlist[$iscan], '.l98') !== false) {
                     if (is_file(PATH_TO_LMO . '/' . $diroutput . $folder . '/' . $dirlist[$iscan] . '-tab.csv')) {
@@ -364,7 +325,17 @@ function scan_folder($folder) {
 function FtpMkdir($path) {
     global $cfgarray;
     global $diroutput;
-    $connection = ftp_connect($cfgarray['history']['lmo_ftpserver']); // connection
+    // First try to create the directory directly (works on nearly every server, no FTP data needed)
+    $target = PATH_TO_LMO . '/' . $diroutput . $path;
+    if (is_dir($target) || @mkdir($target, 0775, true)) {
+        return true;
+    }
+    // Fallback: FTP, only if the connection data were entered in the addon settings
+    if (empty($cfgarray['history']['lmo_ftpserver'])) {
+        echo getMessage('ERROR: ' . $diroutput . $path . ' could not be created. Please create the directory manually (write permission needed) or enter the FTP data in the addon settings.', TRUE);
+        return false;
+    }
+    $connection = @ftp_connect($cfgarray['history']['lmo_ftpserver']); // connection
     if (!$connection) die('ERROR: FTP Connection failed.');
     $result = ftp_login($connection, $cfgarray['history']['lmo_ftpuser'], $cfgarray['history']['lmo_ftppass']);
     // check if connection was made
