@@ -28,6 +28,11 @@
   * 1.5: New release for the LMO PHP8.
   * Customisations, updates installed, bugs removed and new functions added.
   *
+  * Update: 18. December 2026
+  * 1.6.0: Runs with current LMO/PHP 8 (syntax, fgetcsv, mkdir with FTP as fallback), checked parameters,
+  * tie-break for all sort orders, CSV only recalculated when the league file is newer, HTML5/UTF-8,
+  * clear messages for missing league/archive folder, responsive templates.
+  *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
   *
@@ -122,7 +127,7 @@ $m_liga       = isset($_GET['his_liga'])     ?    urldecode($_GET['his_liga'])  
 $m_ligen      = isset($_GET['his_ligen'])    ?    urldecode($_GET['his_ligen'])   : '';
 $m_template   = isset($_GET['his_template']) ?    urldecode($_GET['his_template']): "history";
 $m_sort       = !empty($_GET['his_sort'])    ?    urldecode($_GET['his_sort'])    : '0';
-$m_headline   = !empty($_GET['his_headline'])?    urldecode($_GET['his_headline']): $text['history'][1];
+$m_headline   = !empty($_GET['his_headline'])?    htmlspecialchars(urldecode($_GET['his_headline']), ENT_QUOTES, 'UTF-8') : $text['history'][1];
 $archivFolder = isset($_GET['his_folder'])   ?    urldecode($_GET['his_folder'])  : (isset($his_folder) ? $his_folder : basename($ArchivDir));  // Default
 
 // Directly certain parameters (for include/require)
@@ -130,13 +135,20 @@ $m_liga       = isset($his_liga)             ?    $his_liga                     
 $m_ligen      = isset($his_ligen)            ?    $his_ligen                      : $m_ligen;
 $m_template	  = isset($his_template)         ?    $his_template                   : $m_template;
 $m_sort       = isset($his_sort)             ?    $his_sort                       : $m_sort;
-$m_headline   = isset($his_headline)         ?    $his_headline                   : $text['history'][1];
+$m_headline   = isset($his_headline)         ?    $his_headline                   : $m_headline;
 $archivFolder = isset($_GET['his_folder'])   ?    $_GET['his_folder']             : (isset($his_folder) ? $his_folder : basename($ArchivDir));  // Default
 $deflang      = isset($_POST["xdeflang"])    ?    trim($_POST["xdeflang"])        : $deflang;
 
 if ($deflang == "") $deflang = "Deutsch";
 
 include(PATH_TO_ADDONDIR . "/history/lmo-history_func.php");
+
+// Validate all parameters (they come from the URL)
+$archivFolder = history_safe_folder($archivFolder, basename($ArchivDir));
+$m_liga       = history_safe_file($m_liga);
+$m_template   = history_safe_template($m_template);
+$m_sort       = (int)$m_sort;
+if ($m_sort < 0 || $m_sort > 12) $m_sort = 0;
 include(PATH_TO_ADDONDIR . "/history/lmo-his_liga_create.php");
 
 // Language selection
@@ -150,6 +162,7 @@ if (basename($_SERVER['PHP_SELF']) == "lmo-history.php") {?>
 <html>
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>History</title>
         <style type="text/css">
             html,body {margin:0;padding:0;background:transparent;}
@@ -189,11 +202,19 @@ if (file_exists(PATH_TO_LMO . '/' . $diroutput . $m_liga . '-tab.csv')) {
     if ($m_ligen != '') {
         $m_ligen = preg_split('/\s*,\s*/', trim($m_ligen), -1, PREG_SPLIT_NO_EMPTY);
         for ($i = 0; $i < count($m_ligen); $i ++) {
-            add_saison($m_tabelle,PATH_TO_LMO . '/' . $diroutput, $m_ligen[$i]);
+            $m_ligenfile = history_safe_file($m_ligen[$i]);
+            if ($m_ligenfile !== '') {
+                add_saison($m_tabelle, PATH_TO_LMO . '/' . $diroutput, $m_ligenfile);
+            }
         }
     }
     else {
-        addLeague($archivFolder, $m_tabelle);
+        if (!is_dir(PATH_TO_LMO . '/' . $diroutput . $archivFolder)) {
+            echo getMessage($text['history'][4], TRUE);
+        }
+        elseif (addLeague($archivFolder, $m_tabelle) == 0) {
+            echo getMessage($text['history'][6], TRUE);
+        }
     }
     // Rekeying the table
     $r_tabelle = array();
@@ -221,7 +242,7 @@ if (file_exists(PATH_TO_LMO . '/' . $diroutput . $m_liga . '-tab.csv')) {
     for ($j = 0; $j < $m_anzteams; $j ++) {
         $template -> setCurrentBlock("Inhalt");
         if (basename($_SERVER['PHP_SELF']) == "lmo-history.php") {
-            $sort_link = URL_TO_ADDONDIR . "/history/lmo-history.php?his_liga=$m_liga&amp;his_headline=$m_headline&amp;his_folder=$archivFolder&amp;his_template=$m_template&amp;";
+            $sort_link = URL_TO_ADDONDIR . "/history/lmo-history.php?his_liga=" . rawurlencode($m_liga) . "&amp;his_headline=" . rawurlencode(html_entity_decode($m_headline, ENT_QUOTES, 'UTF-8')) . "&amp;his_folder=" . rawurlencode($archivFolder) . "&amp;his_template=" . rawurlencode($m_template) . "&amp;";
         }
         else {
             $sort_link = $_SERVER['SCRIPT_NAME']."?";

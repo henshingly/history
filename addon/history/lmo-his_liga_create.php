@@ -28,6 +28,11 @@
   * 1.5: New release for the LMO PHP8.
   * Customisations, updates installed, bugs removed and new functions added.
   *
+  * Update: 18. December 2026
+  * 1.6.0: Runs with current LMO/PHP 8 (syntax, fgetcsv, mkdir with FTP as fallback), checked parameters,
+  * tie-break for all sort orders, CSV only recalculated when the league file is newer, HTML5/UTF-8,
+  * clear messages for missing league/archive folder, responsive templates.
+  *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
   */
@@ -35,6 +40,11 @@
 // Without an existing league file nothing can be calculated; lmo-history.php then shows the message "league not found"
 $liga = basename((string)$m_liga, '.l98');
 if ($liga === '' || !is_file(PATH_TO_LMO . '/' . $dirliga . $liga . '.l98')) {
+    return;
+}
+// The CSV is only recalculated if the league file is newer than the existing CSV
+$csvCurrent = PATH_TO_LMO . '/' . $diroutput . $liga . '.l98-tab.csv';
+if (is_file($csvCurrent) && filemtime($csvCurrent) >= filemtime(PATH_TO_LMO . '/' . $dirliga . $liga . '.l98')) {
     return;
 }
 $file = $liga . '.l98';

@@ -2,9 +2,9 @@
 001=Vječna trpeza
 002=Majstor
 003=Spuštanje
-004=
+004=Greška: Arhivski folder nije pronađen!
 005=Greška: Liga nije pronađena!
-006=
+006=Napomena: Nisu pronađene arhivske datoteke!
 007=<acronym title='Sortiranje po broju prvenstava'>P</acronym>
 008=<acronym title='Sortiranje po broju ispadanja'><b>&#9660;</b></acronym>
 009=<acronym title='Sortiranje po vremenu igre'>PT</acronym>

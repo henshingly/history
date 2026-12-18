@@ -2,9 +2,9 @@
 001=Tavola eterna
 002=Campione
 003=Discesa
-004=
+004=Errore: cartella dell'archivio non trovata!
 005=Errore: Lega non trovata!
-006=
+006=Nota: nessun file d'archivio trovato!
 007=<acronym title='Ordinamento per numero di campionati'>C</acronym>
 008=<acronym title='Ordinamento per numero di retrocessioni'><b>&#9660;</b></acronym>
 009=<acronym title='Ordinamento per tempi di gioco'>S</acronym>

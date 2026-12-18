@@ -2,9 +2,9 @@
 001=Ewige Tabelle
 002=Meister
 003=Abstieg
-004=
-005=Fehler: Liga nicht gefunden!
-006=
+004=Feil: Arkivmappen ble ikke funnet!
+005=Feil: Ligaen ble ikke funnet!
+006=Merk: Ingen arkivfiler funnet!
 007=<acronym title='Sortierung nach Anzahl der Meisterschaften'>M</acronym>
 008=<acronym title='Sortierung nach Anzahl der Abstiege'><b>&#9660;</b></acronym>
 009=<acronym title='Sortierung nach Spielzeiten'>S</acronym>

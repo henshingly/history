@@ -2,9 +2,9 @@
 001=Vječni stol
 002=Prvak
 003=Silazak
-004=
-005=Fehler: Liga nicht gefunden!
-006=
+004=Pogreška: Arhivska mapa nije pronađena!
+005=Pogreška: Liga nije pronađena!
+006=Napomena: Nisu pronađene arhivske datoteke!
 007=<acronym title='Sortiranje po broju prvenstava'>P</acronym>
 008=<acronym title='Razvrstavanje po broju ispadanja'><b>&#9660;</b></acronym>
 009=<acronym title='Razvrstavanje po terminima utakmica'>S</acronym>

@@ -28,6 +28,11 @@
   * 1.5: New release for the LMO PHP8.
   * Customisations, updates installed, bugs removed and new functions added.
   *
+  * Update: 18. December 2026
+  * 1.6.0: Runs with current LMO/PHP 8 (syntax, fgetcsv, mkdir with FTP as fallback), checked parameters,
+  * tie-break for all sort orders, CSV only recalculated when the league file is newer, HTML5/UTF-8,
+  * clear messages for missing league/archive folder, responsive templates.
+  *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
   */

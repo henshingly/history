@@ -2,9 +2,9 @@
 001=Eeuwige tafel
 002=Kampioen
 003=Degradatie
-004=
+004=Fout: Archiefmap niet gevonden!
 005=Fout: Competitiebestand niet gevonden!
-006=
+006=Let op: Geen archiefbestanden gevonden!
 007=<acronym title='Sorteren op aantal kampioenschappen'>K</acronym>
 008=<acronym title='Sorteren op aantal degradaties'><b>&#9660;</b></acronym>
 009=<acronym title='Sorteren op speeltijden'>ST</acronym>

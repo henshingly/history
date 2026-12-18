@@ -2,9 +2,9 @@
 001=Örök asztal
 002=Bajnok
 003=Származás
-004=
+004=Hiba: Az archívum mappa nem található!
 005=Hiba: A bajnokság nem található!
-006=
+006=Megjegyzés: Nem található archív fájl!
 007=<acronym title='Rendezés a bajnokságok száma szerint'>B</acronym>
 008=<acronym title='Sortierung nach Anzahl der AbstiegeRendezés a kiesések száma szerint'><b>&#9660;</b></acronym>
 009=<acronym title='Rendezés játékidő szerint'>LI</acronym>

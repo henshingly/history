@@ -2,9 +2,9 @@
 001=Ewige Tabelle
 002=Meister
 003=Abstieg
-004=
-005=Fehler: Liga nicht gefunden!
-006=
+004=Napaka: Arhivska mapa ni najdena!
+005=Napaka: Liga ni najdena!
+006=Opomba: Najdene niso bile nobene arhivske datoteke!
 007=<acronym title='Sortierung nach Anzahl der Meisterschaften'>M</acronym>
 008=<acronym title='Sortierung nach Anzahl der Abstiege'><b>&#9660;</b></acronym>
 009=<acronym title='Sortierung nach Spielzeiten'>S</acronym>

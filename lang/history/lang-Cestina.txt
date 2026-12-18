@@ -2,9 +2,9 @@
 001=Věčný stůl
 002=Mistr
 003=Klesání
-004=
+004=Chyba: Archivní složka nebyla nalezena!
 005=Chyba: Liga nenalezena!
-006=
+006=Upozornění: Nebyly nalezeny žádné archivní soubory!
 007=<acronym title='Řazení podle počtu šampionátů'>C</acronym>
 008=<acronym title='Řazení podle počtu sestupů'><b>&#9660;</b></acronym>
 009=<acronym title='Řazení podle herních časů'>HC</acronym>

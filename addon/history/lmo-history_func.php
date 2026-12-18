@@ -28,14 +28,54 @@
   * 1.5: New release for the LMO PHP8.
   * Customisations, updates installed, bugs removed and new functions added.
   *
+  * Update: 18. December 2026
+  * 1.6.0: Runs with current LMO/PHP 8 (syntax, fgetcsv, mkdir with FTP as fallback), checked parameters,
+  * tie-break for all sort orders, CSV only recalculated when the league file is newer, HTML5/UTF-8,
+  * clear messages for missing league/archive folder, responsive templates.
+  *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
   */
 
+/*
+ * Parameter checks: all values coming from the URL are validated before they are used for file access
+ */
+
+// Folder (relative to the league/output directory): only letters, digits, space, _ . - and / are allowed, no ".."
+function history_safe_folder($folder, $default) {
+    $folder = str_replace('\\', '/', (string)$folder);
+    $parts = array();
+    foreach (explode('/', $folder) as $part) {
+        if ($part === '' || $part === '.') continue;
+        if ($part === '..' || !preg_match('/^[\p{L}\p{N} _.\-]+$/u', $part)) return $default;
+        $parts[] = $part;
+    }
+    return count($parts) > 0 ? implode('/', $parts) : $default;
+}
+
+// League file name: no path, allowed characters only; the extension .l98 is added if missing
+function history_safe_file($file) {
+    $file = basename(str_replace('\\', '/', (string)$file));
+    if ($file === '' || !preg_match('/^[\p{L}\p{N} _.\-]+$/u', $file) || strpos($file, '..') !== false) return '';
+    if (!preg_match('/\.l98$/i', $file)) $file .= '.l98';
+    return $file;
+}
+
+// Template name: must exist in the template directory of the addon
+function history_safe_template($template, $default = 'history') {
+    $template = (string)$template;
+    if (preg_match('/^[A-Za-z0-9_\-]+$/', $template) && is_file(PATH_TO_TEMPLATEDIR . '/history/' . $template . '.tpl.php')) {
+        return $template;
+    }
+    return $default;
+}
+
 // Function for adding leagues
 function add_saison(&$m_tabelle, $path, $l_file) {
     $l_tabelle = array();
+    if (!is_file($path . $l_file . '-tab.csv')) return;
     $handle = fopen ($path . $l_file . '-tab.csv', "rb");
+    if (!$handle) return;
     while (($data = fgetcsv($handle, 1000, '|', '"', '\\')) !== FALSE) {
         $l_tabelle[] = $data;
     }
@@ -221,6 +261,8 @@ function cmp12($row1, $row2) {
 function addLeague($folder, &$m_tabelle) {
     global $dirliga;
     global $diroutput;
+    $count = 0;
+    if (!is_dir(PATH_TO_LMO . '/' . $diroutput . $folder)) return 0;
     $dirlist = scandir(PATH_TO_LMO . '/' . $diroutput . $folder);
     for ($iscan = 0; $iscan < count($dirlist); $iscan ++) {
         /*
@@ -230,15 +272,18 @@ function addLeague($folder, &$m_tabelle) {
          */
         if ((is_dir(PATH_TO_LMO . '/' . $diroutput . $folder . '/' . $dirlist[$iscan]))) {
             if (!($dirlist[$iscan] == '.' OR $dirlist[$iscan] == '..')) {
-                scan_folder($folder . '/' . $dirlist[$iscan]);
+                // subfolders of the archive folder are included as well
+                $count += addLeague($folder . '/' . $dirlist[$iscan], $m_tabelle);
             }
         }
         else {
-            if (is_file(PATH_TO_LMO . '/' . $diroutput . $folder . '/' . $dirlist[$iscan])) {
+            if (is_file(PATH_TO_LMO . '/' . $diroutput . $folder . '/' . $dirlist[$iscan]) && substr($dirlist[$iscan], -8) === '-tab.csv') {
                 add_saison($m_tabelle, PATH_TO_LMO . '/' . $diroutput . $folder . '/', basename($dirlist[$iscan], '-tab.csv'));
+                $count ++;
             }
         }
     }
+    return $count;
 }
 
 /*
@@ -272,6 +317,7 @@ function scan($folder) {
 function scan_folder($folder) {
     global $dirliga;
     global $diroutput;
+    if (!is_dir(PATH_TO_LMO . '/' . $dirliga . $folder)) return;
     $dirlist = scandir(PATH_TO_LMO . '/' . $dirliga . $folder);
 
     // create the output directory once, so that the first file of a folder is handled in this run too
@@ -299,11 +345,9 @@ function scan_folder($folder) {
             if (is_dir(PATH_TO_LMO . '/' . $diroutput . $folder)) {
                 //echo PATH_TO_LMO . '/' . $diroutput . $folder . " exists<br>";
                 if (strpos($dirlist[$iscan], '.l98') !== false) {
-                    if (is_file(PATH_TO_LMO . '/' . $diroutput . $folder . '/' . $dirlist[$iscan] . '-tab.csv')) {
-                        // TODO check whether data has been updated and then also update the output files.
-                    }
-                    else {
-                        //echo $dirlist[$iscan] . ' does not exist<br>';
+                    $csvFile = PATH_TO_LMO . '/' . $diroutput . $folder . '/' . $dirlist[$iscan] . '-tab.csv';
+                    // (re)create the CSV only if it does not exist or the league file is newer
+                    if (!is_file($csvFile) || filemtime($csvFile) < filemtime(PATH_TO_LMO . '/' . $dirliga . $folder . '/' . $dirlist[$iscan])) {
                         $fileName = PATH_TO_LMO . '/' . $dirliga . $folder . '/' . $dirlist[$iscan];
                         include(PATH_TO_ADDONDIR . "/history/lmo-historytab_create.php");
                     }

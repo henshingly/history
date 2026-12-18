@@ -21,14 +21,11 @@ Die vier Verzeichnisse des Downloads in den root Ordner des LMO kopieren.
 
 Es werden dabei keine Dateien des LMO's geändert, sondern nur neue hinzugefügt.
 
-Nach dem kopieren per FTP in der Administration des LMOs unter (1.rot)`Optionen` (2.grün)`Addons` (3.blau)`history` die notwendigen Angaben machen, um die csv-Dateien zu erstellen (siehe Bild 01).
+Nach dem Kopieren in der Administration des LMOs unter (1.rot)`Optionen` (2.grün)`Addons` (3.blau)`history` die notwendigen Angaben machen, um die csv-Dateien zu erstellen (siehe Bild 01).
 
 ![Alt-Text](https://www.vest-sport.de/forum_files/history_01_ger.png "Bild 01")
 
-* `lmo_ftpdir` - den FTP-Pfad zum LMO Ordner angeben
-* `lmo_ftpuser` - den FTP Benutzername eintragen
-* `lmo_ftpserver` - Name des FTP Servers angeben
-* `lmo_ftppass` - zum Schluss noch das Passwort für den FTP Benutzer eintragen
+* `lmo_ftpdir`, `lmo_ftpuser`, `lmo_ftpserver`, `lmo_ftppass` - __optional.__ Die Ausgabeordner (`output/…`) werden zuerst direkt angelegt. Nur wenn das nicht möglich ist (keine Schreibrechte für PHP), wird der FTP-Zugang als Rückfall genutzt. Dann den FTP-Pfad zum LMO-Ordner, Benutzername, Server und Passwort eintragen.
 * `lmo_autocreate` - lass vorerst die '1' dort stehen
 
 Aufrufen des Scripts mit `<iframe>` oder `include()`. Es kann der komplette Archivordner, oder bestimmte Unterordner im Archivordner, verwendet werden.
@@ -103,6 +100,18 @@ $his_template='mytemplate'
 ```
 
 ___
+### Hinweise
+
+* Die Ordner unter `output/` müssen für PHP beschreibbar sein (typisch Rechte 775).
+* Die CSV-Dateien werden nur neu berechnet, wenn die Ligadatei neuer ist als die vorhandene CSV.
+* Bei Gleichstand gilt für jede Sortierung: Punkte, Tordifferenz, erzielte Tore, dann Teamname (A–Z).
+* Unterordner des Archivordners werden mit ausgewertet.
+* `his_folder`, `his_liga`, `his_ligen` und `his_template` werden geprüft (keine `..`, nur vorhandene Templates).
+
+### Änderungen
+
+* __1.6.0__ – Läuft mit aktuellem LMO/PHP 8 (Syntaxfehler, `fgetcsv`, Ordner per `mkdir`, FTP nur noch als Rückfall), Parameterprüfung, einheitliche Gleichstandsregel, CSV-Cache, HTML5/UTF-8, Meldungen bei fehlender Liga bzw. fehlendem Archiv, responsive Templates, korrigierte Sortiernummern in der README.
+
 ## Beispiele
 [Beispielseite](http://lmo8.bplaced.net/history.php) für die Einbindung per `ìnclude()`
 
@@ -153,10 +162,7 @@ After copying via FTP, make the necessary entries in the administration of the L
 
 ![Alt-Text](https://www.vest-sport.de/forum_files/history_01_eng.png "Fig. 01")
 
-* `lmo_ftpdir` - enter the FTP path to the LMO folder
-* `lmo_ftpuser` - enter the FTP user name
-* `lmo_ftpserver` - enter the name of the FTP server
-* `lmo_ftppass` - finally enter the password for the FTP user
+* `lmo_ftpdir`, `lmo_ftpuser`, `lmo_ftpserver`, `lmo_ftppass` - __optional.__ The output folders (`output/…`) are created directly first. Only if that is not possible (PHP has no write permission), the FTP access is used as a fallback. In that case enter the FTP path to the LMO folder, user name, server and password.
 * `lmo_autocreate` - leave the ‘1’ there for the time being
 
 Call the script with `<iframe>` or `include()`. The complete archive folder or certain subfolders in the archive folder can be used.
@@ -231,6 +237,18 @@ $his_template=‘mytemplate’
 ```
 
 ___
+
+### Notes
+
+* The folders below `output/` must be writable for PHP (typically permissions 775).
+* The CSV files are only recalculated if the league file is newer than the existing CSV.
+* For ties every sort order uses: points, goal difference, goals scored, then team name (A–Z).
+* Subfolders of the archive folder are included.
+* `his_folder`, `his_liga`, `his_ligen` and `his_template` are validated (no `..`, existing templates only).
+
+### Changes
+
+* __1.6.0__ – Runs with current LMO/PHP 8 (syntax error, `fgetcsv`, folders via `mkdir`, FTP only as fallback), parameter validation, uniform tie-break, CSV cache, HTML5/UTF-8, messages for missing league or archive, responsive templates.
 
 ## Examples
 [Example page](http://lmo8.bplaced.net/history_eng.php?lmouserlang=English) for integration via `ìnclude()`

@@ -2,9 +2,9 @@
 001=Table éternelle
 002=Champion
 003=Descente
-004=
+004=Erreur : dossier d'archives introuvable !
 005=Erreur : Ligue introuvable!
-006=
+006=Remarque : aucun fichier d'archives trouvé !
 007=<acronym title='Tri par nombre de championnats'>C</acronym>
 008=<acronym title='Tri par nombre de relégations'><b>&#9660;</b></acronym>
 009=<acronym title='Tri par temps de jeu'>S</acronym>

@@ -2,9 +2,9 @@
 001=Eternal table
 002=Champion
 003=Relegat
-004=
+004=Error: Archive folder not found!
 005=Error: League not found!
-006=
+006=Note: No archive files found!
 007=<acronym title='Sorting by number of championships'>C</acronym>
 008=<acronym title='Sorting by number of relegations'>↓</acronym>
 009=<acronym title='Sorting by Play Times'>PT</acronym>
