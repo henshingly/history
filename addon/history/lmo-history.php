@@ -33,6 +33,7 @@
   * tie-break for all sort orders, CSV only recalculated when the league file is newer, HTML5/UTF-8,
   * clear messages for missing league/archive folder, responsive templates.
   * 1.7.0: New template history_modern; column header "Team" uses the correct language text.
+  * 1.7.1: Teams with only one season in a league without minus points no longer show an empty minus-points and difference column.
   *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *

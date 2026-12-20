@@ -116,6 +116,7 @@ ___
 
 ### Änderungen
 
+* __1.7.1__ – Mannschaften mit nur einer Saison in einer Liga ohne Minuspunkte (3-Punkte-Regel) zeigen in den Spalten Minuspunkte und Differenz keine leeren Felder mehr, sondern 0 wie bei Mannschaften mit mehreren Saisons.
 * __1.7.0__ – Neues Template `history_modern`; Ligalogo wird nach Namen in `img/liga/big|small` gesucht (Parameter `his_logo`) und nur angezeigt, wenn vorhanden; Spaltenüberschrift „Mannschaft“ nutzt den richtigen Sprachtext (vorher stand dort „Wechsel in den Adminbereich“).
 * __1.6.0__ – Läuft mit aktuellem LMO/PHP 8 (Syntaxfehler, `fgetcsv`, Ordner per `mkdir`, FTP nur noch als Rückfall), Parameterprüfung, einheitliche Gleichstandsregel, CSV-Cache, HTML5/UTF-8, Meldungen bei fehlender Liga bzw. fehlendem Archiv, responsive Templates, korrigierte Sortiernummern in der README.
 
@@ -261,6 +262,7 @@ ___
 
 ### Changes
 
+* __1.7.1__ – Teams with only one season in a league without minus points (3-point rule) no longer show empty minus-points and difference columns but 0, like teams with several seasons.
 * __1.7.0__ – New template `history_modern`; league logo is searched by name in `img/liga/big|small` (parameter `his_logo`) and only shown if it exists; the team column header uses the correct language text (it showed "Change to the admin area" before).
 * __1.6.0__ – Runs with current LMO/PHP 8 (syntax error, `fgetcsv`, folders via `mkdir`, FTP only as fallback), parameter validation, uniform tie-break, CSV cache, HTML5/UTF-8, messages for missing league or archive, responsive templates.
 

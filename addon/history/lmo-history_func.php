@@ -33,6 +33,7 @@
   * tie-break for all sort orders, CSV only recalculated when the league file is newer, HTML5/UTF-8,
   * clear messages for missing league/archive folder, responsive templates.
   * 1.7.0: New template history_modern; column header "Team" uses the correct language text.
+  * 1.7.1: Teams with only one season in a league without minus points no longer show an empty minus-points and difference column.
   *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
@@ -109,6 +110,8 @@ function add_saison(&$m_tabelle, $path, $l_file) {
         }
         else {
             $m_tabelle[$l_tabelle[$i][0]] = $l_tabelle[$i];
+            // Leagues without minus points (3-point rule) have an empty value: count as 0 like in the following seasons
+            $m_tabelle[$l_tabelle[$i][0]][3] = intval($m_tabelle[$l_tabelle[$i][0]][3]);
             $m_tabelle[$l_tabelle[$i][0]][11] = 0;
             $m_tabelle[$l_tabelle[$i][0]][12] = 0;
             $m_tabelle[$l_tabelle[$i][0]][13] = 0;
