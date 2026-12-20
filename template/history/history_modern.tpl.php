@@ -8,6 +8,7 @@
 @media (prefers-color-scheme: dark) {
   .hm-wrap { --hm-accent: #3b8eea; --hm-bg: #161b22; --hm-text: #e6edf3; --hm-muted: #8b98a9; --hm-line: #2a3340; --hm-zebra: #1b212a; --hm-hover: #22303f; box-shadow: none; }
 }
+.hm-inner { min-width: max-content; }
 .hm-title img { vertical-align: middle; margin-right: 10px; max-height: 1.6em; }
 .hm-title { margin: 0; padding: 14px 16px; font-size: 1.25em; font-weight: 700; letter-spacing: 0.01em; color: var(--hm-accent-text); background: var(--hm-accent); }
 .hm-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -40,6 +41,7 @@
 }
 </style>
 <div class="hm-wrap">
+  <div class="hm-inner">
   <h2 class="hm-title"><!--LogoSmall--><!--Headline--></h2>
   <table class="hm-table">
     <thead>
@@ -86,5 +88,6 @@
   <div class="hm-foot">
     <span><!--Language_Selection--></span>
     <span><!--copy--></span>
+  </div>
   </div>
 </div>

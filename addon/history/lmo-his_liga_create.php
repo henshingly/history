@@ -36,6 +36,7 @@
   * 1.7.1: Teams with only one season in a league without minus points no longer show an empty minus-points and difference column.
   * 1.7.2: Minus points are calculated for leagues without minus points (3-point rule) like the LMO does it (including decisions at the green table, special and penalty points);
   * team seasons can be excluded (config/history/exclude.txt, e.g. Arminia Bielefeld 1971/72); the CSV files are recreated after the update.
+  * 1.7.3: Template history_modern: title bar is as wide as the table when the table is scrolled horizontally.
   *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
