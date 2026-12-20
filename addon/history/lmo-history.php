@@ -37,6 +37,7 @@
   * 1.7.2: Minus points are calculated for leagues without minus points (3-point rule) like the LMO does it (including decisions at the green table, special and penalty points);
   * team seasons can be excluded (config/history/exclude.txt, e.g. Arminia Bielefeld 1971/72); the CSV files are recreated after the update.
   * 1.7.3: Template history_modern: title bar is as wide as the table when the table is scrolled horizontally.
+  * 1.7.4: fgetcsv() with the escape parameter (PHP 8.4: no deprecation message in the error log).
   *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
@@ -211,7 +212,7 @@ if (file_exists(PATH_TO_LMO . '/' . $diroutput . $m_liga . '-tab.csv')) {
 
     $m_tabelle = array();
     $handle = fopen (PATH_TO_LMO . '/' . $diroutput . $m_liga . '-tab.csv',"rb");
-    while (($data = fgetcsv ($handle, 1000, "|")) !== FALSE) {
+    while (($data = fgetcsv($handle, 1000, '|', '"', '\\')) !== FALSE) {
         $m_tabelle[$data[0]] = $data;
         $m_tabelle[$data[0]][10] = "";
         //Mannschaft in Liga
