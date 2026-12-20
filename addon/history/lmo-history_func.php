@@ -34,6 +34,8 @@
   * clear messages for missing league/archive folder, responsive templates.
   * 1.7.0: New template history_modern; column header "Team" uses the correct language text.
   * 1.7.1: Teams with only one season in a league without minus points no longer show an empty minus-points and difference column.
+  * 1.7.2: Minus points are calculated for leagues without minus points (3-point rule) like the LMO does it (including decisions at the green table, special and penalty points);
+  * team seasons can be excluded (config/history/exclude.txt, e.g. Arminia Bielefeld 1971/72); the CSV files are recreated after the update.
   *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
@@ -110,8 +112,6 @@ function add_saison(&$m_tabelle, $path, $l_file) {
         }
         else {
             $m_tabelle[$l_tabelle[$i][0]] = $l_tabelle[$i];
-            // Leagues without minus points (3-point rule) have an empty value: count as 0 like in the following seasons
-            $m_tabelle[$l_tabelle[$i][0]][3] = intval($m_tabelle[$l_tabelle[$i][0]][3]);
             $m_tabelle[$l_tabelle[$i][0]][11] = 0;
             $m_tabelle[$l_tabelle[$i][0]][12] = 0;
             $m_tabelle[$l_tabelle[$i][0]][13] = 0;
@@ -319,6 +319,7 @@ function scan($folder) {
  * @param string $folder
  */
 function scan_folder($folder) {
+    include_once PATH_TO_ADDONDIR . '/history/lmo-history_exclude.php';
     global $dirliga;
     global $diroutput;
     if (!is_dir(PATH_TO_LMO . '/' . $dirliga . $folder)) return;
@@ -351,7 +352,8 @@ function scan_folder($folder) {
                 if (strpos($dirlist[$iscan], '.l98') !== false) {
                     $csvFile = PATH_TO_LMO . '/' . $diroutput . $folder . '/' . $dirlist[$iscan] . '-tab.csv';
                     // (re)create the CSV only if it does not exist or the league file is newer
-                    if (!is_file($csvFile) || filemtime($csvFile) < filemtime(PATH_TO_LMO . '/' . $dirliga . $folder . '/' . $dirlist[$iscan])) {
+                    // (the CSV is also recreated after an update of the addon, because the calculation may have changed)
+                    if (!is_file($csvFile) || filemtime($csvFile) < max(filemtime(PATH_TO_LMO . '/' . $dirliga . $folder . '/' . $dirlist[$iscan]), filemtime(PATH_TO_ADDONDIR . '/history/lmo-historytab_create.php'), history_exclude_mtime())) {
                         $fileName = PATH_TO_LMO . '/' . $dirliga . $folder . '/' . $dirlist[$iscan];
                         include(PATH_TO_ADDONDIR . "/history/lmo-historytab_create.php");
                     }

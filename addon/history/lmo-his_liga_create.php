@@ -34,6 +34,8 @@
   * clear messages for missing league/archive folder, responsive templates.
   * 1.7.0: New template history_modern; column header "Team" uses the correct language text.
   * 1.7.1: Teams with only one season in a league without minus points no longer show an empty minus-points and difference column.
+  * 1.7.2: Minus points are calculated for leagues without minus points (3-point rule) like the LMO does it (including decisions at the green table, special and penalty points);
+  * team seasons can be excluded (config/history/exclude.txt, e.g. Arminia Bielefeld 1971/72); the CSV files are recreated after the update.
   *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *
@@ -44,9 +46,10 @@ $liga = basename((string)$m_liga, '.l98');
 if ($liga === '' || !is_file(PATH_TO_LMO . '/' . $dirliga . $liga . '.l98')) {
     return;
 }
-// The CSV is only recalculated if the league file is newer than the existing CSV
+include_once PATH_TO_ADDONDIR . '/history/lmo-history_exclude.php';
+// The CSV is only recalculated if the league file or this script is newer than the existing CSV (update of the addon)
 $csvCurrent = PATH_TO_LMO . '/' . $diroutput . $liga . '.l98-tab.csv';
-if (is_file($csvCurrent) && filemtime($csvCurrent) >= filemtime(PATH_TO_LMO . '/' . $dirliga . $liga . '.l98')) {
+if (is_file($csvCurrent) && filemtime($csvCurrent) >= max(filemtime(PATH_TO_LMO . '/' . $dirliga . $liga . '.l98'), filemtime(__DIR__ . '/lmo-his_liga_create.php'), history_exclude_mtime())) {
     return;
 }
 $file = $liga . '.l98';
@@ -60,6 +63,7 @@ $defdateformat = "";
 
 // Open league file
 include PATH_TO_LMO . "/lmo-openfile.php";
+include_once PATH_TO_ADDONDIR . "/history/lmo-history_exclude.php";
 
 $fp = fopen(PATH_TO_LMO . '/' . $diroutput . basename($file) . '-tab.csv', "wb");      //Table CSV file
 if ($st > 0) {
@@ -76,6 +80,19 @@ for ($i1 = 0; $i1 < $anzsp; $i1 ++) {
 
 $endtab = $anzst;
 include(PATH_TO_LMO . "/lmo-calctable.php");
+// Minus points: for leagues without minus points (3-point rule) they are calculated like the LMO does it for leagues with
+// minus points (points of the opponents, including decisions at the green table, special points and penalty points).
+// The order of the table (and so the markings) stays as it is.
+$negativHistory = $negativ;
+if ($minus != 2) {
+    $tab0History = $tab0;
+    $minusHistory = $minus;
+    $minus = 2;
+    include(PATH_TO_LMO . "/lmo-calctable.php");
+    $negativHistory = $negativ;
+    $minus = $minusHistory;
+    $tab0 = $tab0History;
+}
 for ($i1 = 0; $i1 < $anzsp; $i1 ++) {
     if (isset($goala[$act-1][$i1]) && $goala[$act-1][$i1] == "_") $goala[$act-1][$i1] = "-1";
     if (isset($goalb[$act-1][$i1]) && $goalb[$act-1][$i1] == "_") $goalb[$act-1][$i1] = "-1";
@@ -86,12 +103,15 @@ foreach ($tab0 as $y) {
     $x ++;
     $tabledata = explode('|', chunk_split($y, 8, "|"));
 
+    // team not to be counted for this season (config/history/exclude.txt)
+    if (history_excluded($file, $teams[$tabledata[4] - 50000000])) {
+        continue;
+    }
+
     fwrite($fp, $teams[$tabledata[4] - 50000000] . '|');                               //TeamLongName (long Teamname)
     fwrite($fp, $teamk[$tabledata[4] - 50000000] . '|');                               //TeamAbbrevation (short Teamname)
     fwrite($fp, applyFactor($punkte[$tabledata[4] - 50000000], $pointsfaktor) . '|');  //Points+
-    if ($minus == 2) {
-        fwrite($fp, applyFactor($negativ[$tabledata[4] - 50000000], $pointsfaktor));   //Points-
-    }
+    fwrite($fp, applyFactor($negativHistory[$tabledata[4] - 50000000], $pointsfaktor));   //Points-
     fwrite($fp, '|');
     fwrite($fp, applyFactor($etore[$tabledata[4] - 50000000], $goalfaktor) . '|');     //Goals+
     fwrite($fp, applyFactor($atore[$tabledata[4] - 50000000], $goalfaktor) . '|');     //Goals-

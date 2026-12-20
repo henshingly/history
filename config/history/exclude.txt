@@ -1,0 +1,8 @@
+# Mannschaften, die in der ewigen Tabelle für eine Saison nicht gezählt werden
+# (Spiele, Punkte, Tore, Spieljahre usw. bleiben außen vor, die Ergebnisse der Gegner zählen weiter).
+# Ein Eintrag pro Zeile: Ligadatei|Mannschaftsname (wie in der Ligadatei, Groß-/Kleinschreibung egal)
+# Zeilen mit # am Anfang sind Kommentare. Nach einer Änderung werden die CSV-Dateien automatisch neu erzeugt.
+#
+# Beispiel: Arminia Bielefeld 1971/72 (Lizenzentzug, alle Spiele nur aus Sicht des Gegners gewertet)
+1l_1971-72.l98|Arminia Bielefeld
+1l_1971-72.l98|Arm. Bielefeld
