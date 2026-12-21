@@ -28,7 +28,7 @@
   * 1.5: New release for the LMO PHP8.
   * Customisations, updates installed, bugs removed and new functions added.
   *
-  * Update: 18. December 2026
+  * Update: 21. December 2026
   * 1.6.0: Runs with current LMO/PHP 8 (syntax, fgetcsv, mkdir with FTP as fallback), checked parameters,
   * tie-break for all sort orders, CSV only recalculated when the league file is newer, HTML5/UTF-8,
   * clear messages for missing league/archive folder, responsive templates.
@@ -38,6 +38,7 @@
   * team seasons can be excluded (config/history/exclude.txt, e.g. Arminia Bielefeld 1971/72); the CSV files are recreated after the update.
   * 1.7.3: Template history_modern: title bar is as wide as the table when the table is scrolled horizontally.
   * 1.7.4: fgetcsv() with the escape parameter (PHP 8.4: no deprecation message in the error log).
+  * 1.7.5: Central team table of the LMO (config/teams.php): the CSV files are also recreated when it changes, team names come from it.
   *
   * @author <a href="https://github.com/dwblmo">DwB</a> and <a href="https://github.com/henshingly">Henshingly</a>
   *

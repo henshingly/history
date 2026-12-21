@@ -116,6 +116,7 @@ ___
 
 ### Änderungen
 
+* __1.7.5__ – Zentrale Teamtabelle des LMO (`config/teams.php`, ab LMO 4.5.0): Die Teamnamen in der ewigen Tabelle kommen aus der Tabelle, sodass ein Verein über alle Saisons unter einem Namen zusammengefasst wird. Die CSV-Dateien werden neu erzeugt, wenn sich die Teamtabelle ändert. Die Ausschlussliste `exclude.txt` vergleicht die Namen ebenfalls über die Tabelle, alte Schreibweisen müssen dort nicht mehr einzeln stehen. Ohne Teamtabelle ändert sich nichts.
 * __1.7.4__ – PHP 8.4: `fgetcsv()` wird mit dem Parameter `$escape` aufgerufen, damit keine Deprecated-Meldungen mehr im Error-Log stehen.
 * __1.7.3__ – Template `history_modern`: Der Titelbalken ist so breit wie die Tabelle, auch wenn die Tabelle auf schmalen Bildschirmen seitlich gescrollt wird.
 * __1.7.2__ – Minuspunkte werden auch für Ligen ohne Minuspunkte (3-Punkte-Regel) berechnet, und zwar wie im LMO bei Ligen mit Minuspunkten (Punkte der Gegner, einschließlich Grüne-Tisch-Entscheidungen, Sonderpunkte und Strafpunkte aus der Ligadatei). Damit sind „Punkte minus“, Differenz und Quotient für alle Mannschaften gefüllt. Neu: Mannschaften können für eine Saison von der Wertung ausgenommen werden (`config/history/exclude.txt`, z. B. Arminia Bielefeld 1971/72 nach dem Lizenzentzug: alle Spiele zählen nur aus Sicht der Gegner, Spiele, Tore, Spieljahre usw. von Bielefeld bleiben außen vor). Die CSV-Dateien werden nach dem Update und nach Änderungen an der Liste automatisch neu erzeugt.
@@ -265,6 +266,7 @@ ___
 
 ### Changes
 
+* __1.7.5__ – Central team table of the LMO (`config/teams.php`, from LMO 4.5.0): the team names in the all-time table come from it, so a club is combined under one name across all seasons. The CSV files are recreated when the team table changes. The exclusion list `exclude.txt` also compares names via the table, so old spellings no longer need separate entries. Nothing changes without the team table.
 * __1.7.4__ – PHP 8.4: `fgetcsv()` is called with the `$escape` parameter, so no deprecation messages appear in the error log any more.
 * __1.7.3__ – Template `history_modern`: the title bar is as wide as the table, also when the table is scrolled sideways on narrow screens.
 * __1.7.2__ – Minus points are now also calculated for leagues without minus points (3-point rule), the way the LMO does it for leagues with minus points (points of the opponents, including decisions at the green table, special points and penalty points from the league file). "Points minus", difference and quotient are therefore filled for all teams. New: teams can be excluded for a season (`config/history/exclude.txt`, e.g. Arminia Bielefeld 1971/72 after the licence withdrawal: all games count only from the opponents' point of view, games, goals, seasons etc. of Bielefeld are left out). The CSV files are recreated automatically after the update and after changes to the list.
