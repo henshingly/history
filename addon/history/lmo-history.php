@@ -128,6 +128,20 @@ require_once(PATH_TO_ADDONDIR . "/classlib/ini.php");
 $aktJahr = date("Y");
 $output_sprachauswahl = "";
 
+// Discard array parameters (e.g. ?his_liga[]=x), only strings are valid
+foreach (array('his_liga', 'his_ligen', 'his_template', 'his_sort', 'his_headline', 'his_folder', 'his_logo') as $his_getkey) {
+    if (isset($_GET[$his_getkey]) && !is_string($_GET[$his_getkey])) {
+        unset($_GET[$his_getkey]);
+    }
+    // init.php copies the parameters into variables of the same name (his_liga ...)
+    if (isset($$his_getkey) && !is_string($$his_getkey)) {
+        unset($$his_getkey);
+    }
+}
+if (isset($_POST['xdeflang']) && !is_string($_POST['xdeflang'])) {
+    unset($_POST['xdeflang']);
+}
+
 // By Get certain parameters (for IFRAME)
 $m_liga       = isset($_GET['his_liga'])     ?    urldecode($_GET['his_liga'])    : '';
 $m_ligen      = isset($_GET['his_ligen'])    ?    urldecode($_GET['his_ligen'])   : '';
